@@ -9,7 +9,6 @@ export const metadata: Metadata = {
     title: "Vista Garden | A place to feel at home",
     description: "Room to breathe. Space to belong. Discover Vista Garden in Georgia.",
     type: "website",
-    images: ["/og-image.jpg"],
   },
   robots: { index: true, follow: true },
 };

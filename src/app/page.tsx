@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type Lang = "en" | "ka" | "ru" | "ar";
 
@@ -104,7 +104,7 @@ export default function Home() {
   const nav = [
     ["#vision", t.vision], ["#lifestyle", t.lifestyle], ["#residences", t.homes], ["#location", t.location]
   ];
-  function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+  function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const subject = encodeURIComponent("Vista Garden website enquiry");

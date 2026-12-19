@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Lang = "en" | "ka" | "ru" | "ar";
 const copy: Record<Lang, Record<string,string>> = {
@@ -15,6 +15,10 @@ export default function Home() {
   const [menu,setMenu]=useState(false);
   const [sent,setSent]=useState(false);
   const t=copy[lang], rtl=lang==="ar";
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+  }, [lang, rtl]);
   const langs:Lang[]=["en","ka","ru","ar"];
   const mailto = (data:FormData) => {
     const subject=encodeURIComponent("Vista Garden website enquiry");

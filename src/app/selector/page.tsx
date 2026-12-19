@@ -6,7 +6,8 @@ import "./selector.css";
 type Home = { id: string; building: string; type: string; floor: number; beds: number; area: number; price: number; status: "Available" | "Reserved" | "Sold" };
 const types = ["Twin villa", "Detached villa", "Apartment", "Aparthotel"];
 const homes: Home[] = Array.from({ length: 95 }, (_, i) => {
-  const buildingIndex = i < 8 ? Math.floor(i / 4) : 2 + Math.floor((i - 8) / 3);\n  const building = `B${String(buildingIndex + 1).padStart(2, "0")}`;
+  const buildingIndex = i < 8 ? Math.floor(i / 4) : 2 + Math.floor((i - 8) / 3);
+  const building = `B${String(buildingIndex + 1).padStart(2, "0")}`;
   const type = types[Math.floor(i / 3) % types.length];
   const status = (["Available", "Available", "Reserved", "Sold", "Available"] as const)[(i * 7 + Math.floor(i / 3)) % 5];
   return { id: `VG-${String(i + 1).padStart(3, "0")}`, building, type, floor: type === "Apartment" || type === "Aparthotel" ? (i % 4) + 1 : 1, beds: type === "Apartment" ? (i % 3) + 1 : type === "Aparthotel" ? 1 : 3 + (i % 2), area: 54 + ((i * 13) % 170), price: 118000 + ((i * 17321) % 260000), status };

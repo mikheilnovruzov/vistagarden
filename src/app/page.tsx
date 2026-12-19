@@ -1,43 +1,243 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type Lang = "en" | "ka" | "ru" | "ar";
-const content: Record<Lang, Record<string,string>> = {
- en:{home:"Home",about:"About",services:"Services",projects:"Projects",approach:"Our approach",contact:"Contact",eyebrow:"BUILDING WITH PURPOSE",hero:"We shape spaces.\nWe build what lasts.",intro:"A construction partner focused on thoughtful planning, dependable delivery and places made for people.",explore:"Explore our work",talk:"Start a conversation",scroll:"SCROLL TO DISCOVER",aboutTag:"01 / WHO WE ARE",aboutTitle:"Built on care. Driven by detail.",aboutText:"From the first conversation to the final handover, successful construction is built on clear communication, considered decisions and a team that takes responsibility. We bring people, process and practical expertise together to move projects forward.",servicesTag:"02 / WHAT WE DO",servicesTitle:"Construction expertise, from concept to completion.",servicesIntro:"A coordinated approach to the built environment, tailored to each project's needs and stage.",projectsTag:"03 / SELECTED WORK",projectsTitle:"Spaces that make a difference.",projectsIntro:"A selection of project types that reflect our areas of focus. Project details and photography will be updated with verified company portfolio information.",approachTag:"04 / HOW WE WORK",approachTitle:"A clear process. A committed team.",approachIntro:"We believe the best outcomes come from planning early, communicating openly and managing every stage with care.",qualityTag:"05 / OUR COMMITMENT",qualityTitle:"Quality is a way of working.",qualityText:"We aim to make every project safer, clearer and more predictable through responsible planning, transparent communication and attention to detail. Specific certifications, safety statistics and guarantees are published only when verified.",contactTag:"06 / LET'S BUILD",contactTitle:"Have a project in mind?",contactText:"Tell us what you are planning. Our team will get back to you to understand your goals and discuss the next step.",name:"Your name",email:"Email address",phone:"Phone number",message:"Tell us about your project",send:"Send project enquiry",privacy:"Your details will be used only to respond to your enquiry.",footer:"Construction. Thoughtfully delivered.",location:"Georgia",sent:"Your email application will open with your enquiry. Configure the official contact email to activate this handoff."},
- ka:{home:"მთავარი",about:"ჩვენ შესახებ",services:"სერვისები",projects:"პროექტები",approach:"ჩვენი მიდგომა",contact:"კონტაქტი",eyebrow:"მიზანმიმართული მშენებლობა",hero:"ვქმნით სივრცეებს.\nვაშენებთ მომავალს.",intro:"სამშენებლო პარტნიორი, რომელიც ორიენტირებულია გააზრებულ დაგეგმვაზე, საიმედო შესრულებასა და ადამიანებისთვის შექმნილ სივრცეებზე.",explore:"ჩვენი ნამუშევრები",talk:"დაგვიკავშირდით",scroll:"აღმოაჩინეთ მეტი",aboutTag:"01 / ვინ ვართ",aboutTitle:"ზრუნვით შექმნილი. დეტალებზე ორიენტირებული.",aboutText:"პირველი საუბრიდან საბოლოო ჩაბარებამდე წარმატებული მშენებლობა ეფუძნება მკაფიო კომუნიკაციას, გააზრებულ გადაწყვეტილებებსა და პასუხისმგებლიან გუნდს. ჩვენ ვაერთიანებთ ადამიანებს, პროცესებსა და პრაქტიკულ გამოცდილებას.",servicesTag:"02 / რას ვაკეთებთ",servicesTitle:"სამშენებლო გამოცდილება — იდეიდან დასრულებამდე.",servicesIntro:"კოორდინირებული მიდგომა სამშენებლო გარემოსადმი, თითოეული პროექტის საჭიროებებზე მორგებით.",projectsTag:"03 / შერჩეული სამუშაოები",projectsTitle:"სივრცეები, რომლებიც მნიშვნელოვანია.",projectsIntro:"პროექტების მიმართულებები, რომლებიც ასახავს ჩვენს ფოკუსს. დეტალები განახლდება კომპანიის დადასტურებული პორტფოლიოს მიხედვით.",approachTag:"04 / როგორ ვმუშაობთ",approachTitle:"მკაფიო პროცესი. პასუხისმგებლიანი გუნდი.",approachIntro:"საუკეთესო შედეგი მიიღწევა ადრეული დაგეგმვით, ღია კომუნიკაციითა და ყველა ეტაპის ყურადღებით მართვით.",qualityTag:"05 / ჩვენი ვალდებულება",qualityTitle:"ხარისხი მუშაობის წესია.",qualityText:"ჩვენ ვისწრაფვით, თითოეული პროექტი იყოს უფრო უსაფრთხო, მკაფიო და პროგნოზირებადი პასუხისმგებლიანი დაგეგმვისა და დეტალებზე ზრუნვის გზით.",contactTag:"06 / დავიწყოთ",contactTitle:"გაქვთ პროექტის იდეა?",contactText:"მოგვიყევით თქვენს გეგმებზე. ჩვენი გუნდი დაგიკავშირდებათ მიზნების გასაგებად და შემდეგი ნაბიჯის განსახილველად.",name:"თქვენი სახელი",email:"ელფოსტა",phone:"ტელეფონი",message:"მოგვიყევით პროექტის შესახებ",send:"მოთხოვნის გაგზავნა",privacy:"თქვენი მონაცემები გამოყენებული იქნება მხოლოდ პასუხის გასაცემად.",footer:"მშენებლობა — გააზრებული შესრულებით.",location:"საქართველო",sent:"თქვენი ელფოსტის აპლიკაცია გაიხსნება. დაამატეთ ოფიციალური საკონტაქტო ელფოსტა."},
- ru:{home:"Главная",about:"О компании",services:"Услуги",projects:"Проекты",approach:"Подход",contact:"Контакты",eyebrow:"СТРОИМ С ОСМЫСЛОМ",hero:"Создаём пространства.\nСтроим надолго.",intro:"Строительный партнёр, ориентированный на продуманное планирование, надёжную реализацию и пространства для людей.",explore:"Наши проекты",talk:"Связаться с нами",scroll:"ЛИСТАЙТЕ НИЖЕ",aboutTag:"01 / О КОМПАНИИ",aboutTitle:"Ответственный подход. Внимание к деталям.",aboutText:"От первого разговора до финальной передачи объекта успешное строительство основано на ясной коммуникации, взвешенных решениях и ответственности команды. Мы объединяем людей, процессы и практический опыт.",servicesTag:"02 / ЧЕМ МЫ ЗАНИМАЕМСЯ",servicesTitle:"Строительная экспертиза от идеи до завершения.",servicesIntro:"Комплексный подход к строительству с учётом задач и этапа каждого проекта.",projectsTag:"03 / ИЗБРАННЫЕ РАБОТЫ",projectsTitle:"Пространства, которые имеют значение.",projectsIntro:"Направления проектов, отражающие наши компетенции. Информация будет дополнена подтверждённым портфолио компании.",approachTag:"04 / НАШ ПОДХОД",approachTitle:"Понятный процесс. Ответственная команда.",approachIntro:"Лучший результат начинается с раннего планирования, открытого общения и внимательного управления каждым этапом.",qualityTag:"05 / НАШИ ПРИНЦИПЫ",qualityTitle:"Качество — это подход к работе.",qualityText:"Мы стремимся делать каждый проект безопаснее и предсказуемее благодаря ответственному планированию, прозрачной коммуникации и вниманию к деталям.",contactTag:"06 / НАЧНЁМ",contactTitle:"У вас есть проект?",contactText:"Расскажите о своих планах. Наша команда свяжется с вами, чтобы обсудить цели и следующие шаги.",name:"Ваше имя",email:"Электронная почта",phone:"Телефон",message:"Расскажите о проекте",send:"Отправить запрос",privacy:"Ваши данные используются только для ответа на запрос.",footer:"Строительство с продуманным результатом.",location:"Грузия",sent:"Откроется почтовое приложение. Укажите официальный контактный адрес."},
- ar:{home:"الرئيسية",about:"من نحن",services:"الخدمات",projects:"المشاريع",approach:"منهجيتنا",contact:"اتصل بنا",eyebrow:"نبني بهدف واضح",hero:"نصمم المساحات.\nونبني ما يدوم.",intro:"شريك في مجال الإنشاءات يركز على التخطيط المدروس والتنفيذ الموثوق والمساحات المصممة للناس.",explore:"استكشف أعمالنا",talk:"ابدأ محادثة",scroll:"اكتشف المزيد",aboutTag:"01 / من نحن",aboutTitle:"نبني بعناية ونهتم بالتفاصيل.",aboutText:"من اللقاء الأول وحتى التسليم النهائي، يعتمد نجاح البناء على التواصل الواضح والقرارات المدروسة وفريق يتحمل المسؤولية. نجمع الأشخاص والعمليات والخبرة العملية لدفع المشاريع إلى الأمام.",servicesTag:"02 / خدماتنا",servicesTitle:"خبرة إنشائية من الفكرة إلى الإنجاز.",servicesIntro:"نهج متكامل لبيئة البناء، مصمم وفق احتياجات كل مشروع ومرحلته.",projectsTag:"03 / أعمال مختارة",projectsTitle:"مساحات تصنع فرقاً.",projectsIntro:"مجالات المشاريع التي تعكس تركيزنا. ستتم إضافة تفاصيل المشاريع والصور بعد اعتماد ملف الشركة.",approachTag:"04 / كيف نعمل",approachTitle:"عملية واضحة وفريق ملتزم.",approachIntro:"نؤمن بأن أفضل النتائج تبدأ بالتخطيط المبكر والتواصل المفتوح وإدارة كل مرحلة بعناية.",qualityTag:"05 / التزامنا",qualityTitle:"الجودة أسلوب عمل.",qualityText:"نسعى إلى جعل كل مشروع أكثر أماناً ووضوحاً وقابلية للتوقع من خلال التخطيط المسؤول والتواصل الشفاف والاهتمام بالتفاصيل.",contactTag:"06 / لنبنِ معاً",contactTitle:"هل لديك مشروع؟",contactText:"أخبرنا عما تخطط له. سيتواصل فريقنا لفهم أهدافك ومناقشة الخطوة التالية.",name:"الاسم",email:"البريد الإلكتروني",phone:"رقم الهاتف",message:"أخبرنا عن مشروعك",send:"إرسال طلب المشروع",privacy:"ستُستخدم بياناتك للرد على استفسارك فقط.",footer:"إنشاءات بتنفيذ مدروس.",location:"جورجيا",sent:"سيتم فتح تطبيق البريد الإلكتروني. يرجى إعداد عنوان التواصل الرسمي."}
+
+const content: Record<Lang, Record<string, string>> = {
+  en: {
+    vision: "The vision", lifestyle: "Lifestyle", homes: "Residences", location: "Location", contact: "Get in touch",
+    tag: "A place to feel at home", title: "Room to breathe.\nSpace to belong.",
+    intro: "A thoughtful residential setting where greenery, architecture and everyday life come together.",
+    explore: "Discover Vista Garden", scroll: "Scroll to explore", chapter: "A calmer kind of living",
+    chapterText: "Come home to a setting shaped by nature. Open spaces, considered details and a sense of connection create a place to slow down and enjoy the everyday.",
+    life: "Life, with more room", nature: "Closer to nature", natureText: "Green surroundings invite you to pause, recharge and find a little more balance in every day.",
+    design: "Designed with care", designText: "A considered approach to architecture and shared spaces, made for comfort today and tomorrow.",
+    community: "A sense of belonging", communityText: "Spaces that bring people together while leaving room for privacy, quiet and your own rhythm.",
+    homesTitle: "Find your place", homesText: "Explore the possibilities and speak with our team about the home that feels right for you.",
+    enquire: "Enquire about residences", locationTitle: "A connected setting",
+    locationText: "Enjoy the balance of a peaceful residential atmosphere and convenient connections to the places you need.",
+    locationNote: "Speak with our team for project location details.",
+    contactTitle: "Let's start a conversation", contactText: "Tell us a little about what you are looking for. Our team will be happy to help you take the next step.",
+    name: "Your name", phone: "Phone number", email: "Email address", message: "How can we help?",
+    send: "Send enquiry", privacy: "By submitting, you agree that our team may contact you about your enquiry.",
+    address: "Vista Garden · Georgia", rights: "All rights reserved.", back: "Back to top",
+    sent: "Your email app will open with your enquiry. If it does not, write to info@vistagarden.ge.",
+    mail: "Email us", locationLabel: "THE SETTING", homesLabel: "YOUR NEXT CHAPTER", lifeLabel: "THE EVERYDAY"
+  },
+  ka: {
+    vision: "კონცეფცია", lifestyle: "ცხოვრების სტილი", homes: "საცხოვრებელი", location: "მდებარეობა", contact: "დაგვიკავშირდით",
+    tag: "ადგილი, რომელსაც სახლს უწოდებთ", title: "სივრცე სუნთქვისთვის.\nადგილი თქვენთვის.",
+    intro: "საცხოვრებელი გარემო, სადაც სიმწვანე, არქიტექტურა და ყოველდღიური ცხოვრება ჰარმონიულად ერთიანდება.",
+    explore: "აღმოაჩინეთ Vista Garden", scroll: "დაათვალიერეთ", chapter: "ცხოვრების უფრო მშვიდი რიტმი",
+    chapterText: "დაბრუნდით სახლში, სადაც ბუნება ყოველდღიურობის ნაწილია. ღია სივრცეები, გააზრებული დეტალები და გარემოსთან კავშირი ქმნის ადგილს დასვენებისა და ყოველდღიური მომენტებით ტკბობისთვის.",
+    life: "მეტი სივრცე ცხოვრებისთვის", nature: "ბუნებასთან ახლოს", natureText: "მწვანე გარემო გთავაზობთ პაუზას, განტვირთვას და ყოველდღიურ ბალანსს.",
+    design: "ზრუნვით შექმნილი დიზაინი", designText: "არქიტექტურისა და საერთო სივრცეების გააზრებული გადაწყვეტა დღევანდელი და მომავალი კომფორტისთვის.",
+    community: "კუთვნილების შეგრძნება", communityText: "სივრცეები ადამიანების შესახვედრად და ამავდროულად პირადი სიმშვიდისა და თავისუფლებისთვის.",
+    homesTitle: "იპოვეთ თქვენი ადგილი", homesText: "გაეცანით შესაძლებლობებს და ჩვენი გუნდის დახმარებით შეარჩიეთ თქვენთვის სასურველი სახლი.",
+    enquire: "საცხოვრებლების შესახებ", locationTitle: "კომფორტული მდებარეობა",
+    locationText: "მშვიდი საცხოვრებელი გარემო და მოსახერხებელი კავშირი თქვენთვის საჭირო ადგილებთან.",
+    locationNote: "პროექტის მდებარეობის დეტალებისთვის დაუკავშირდით ჩვენს გუნდს.",
+    contactTitle: "დავიწყოთ საუბარი", contactText: "მოგვიყევით, რას ეძებთ. ჩვენი გუნდი სიამოვნებით დაგეხმარებათ შემდეგი ნაბიჯის გადადგმაში.",
+    name: "თქვენი სახელი", phone: "ტელეფონის ნომერი", email: "ელფოსტა", message: "რით შეგვიძლია დაგეხმაროთ?",
+    send: "შეტყობინების გაგზავნა", privacy: "გაგზავნით ეთანხმებით, რომ დაგიკავშირდეთ ჩვენი გუნდი.",
+    address: "Vista Garden · საქართველო", rights: "ყველა უფლება დაცულია.", back: "ზემოთ დაბრუნება",
+    sent: "თქვენი ელფოსტის აპლიკაცია გაიხსნება შეტყობინებით. თუ არ გაიხსნა, მოგვწერეთ info@vistagarden.ge.",
+    mail: "მოგვწერეთ", locationLabel: "გარემო", homesLabel: "თქვენი ახალი ეტაპი", lifeLabel: "ყოველდღიურობა"
+  },
+  ru: {
+    vision: "Концепция", lifestyle: "Образ жизни", homes: "Резиденции", location: "Расположение", contact: "Связаться",
+    tag: "Место, которое станет домом", title: "Пространство для жизни.\nМесто для вас.",
+    intro: "Продуманная жилая среда, где зелень, архитектура и повседневная жизнь соединяются в гармонии.",
+    explore: "Откройте Vista Garden", scroll: "Листайте вниз", chapter: "Более спокойный ритм жизни",
+    chapterText: "Возвращайтесь домой в окружение природы. Открытые пространства, продуманные детали и чувство единения создают место, где можно замедлиться и наслаждаться каждым днём.",
+    life: "Больше пространства для жизни", nature: "Ближе к природе", natureText: "Зелёное окружение помогает остановиться, восстановить силы и обрести баланс.",
+    design: "Продуманный дизайн", designText: "Внимательный подход к архитектуре и общим пространствам для комфорта сегодня и завтра.",
+    community: "Чувство общности", communityText: "Пространства для общения, где также остаётся место для уединения и личного ритма.",
+    homesTitle: "Найдите своё место", homesText: "Изучите возможности и обсудите с нашей командой выбор подходящего дома.",
+    enquire: "Узнать о резиденциях", locationTitle: "Удобное расположение",
+    locationText: "Сочетание спокойной жилой атмосферы и удобной связи с нужными вам местами.",
+    locationNote: "Уточните расположение проекта у нашей команды.",
+    contactTitle: "Давайте поговорим", contactText: "Расскажите, что вы ищете. Наша команда поможет сделать следующий шаг.",
+    name: "Ваше имя", phone: "Телефон", email: "Электронная почта", message: "Чем мы можем помочь?",
+    send: "Отправить запрос", privacy: "Отправляя форму, вы соглашаетесь на связь с вами по вашему запросу.",
+    address: "Vista Garden · Грузия", rights: "Все права защищены.", back: "Наверх",
+    sent: "Откроется почтовое приложение с вашим запросом. Если этого не произойдёт, напишите на info@vistagarden.ge.",
+    mail: "Написать нам", locationLabel: "ОКРУЖЕНИЕ", homesLabel: "ВАША НОВАЯ ГЛАВА", lifeLabel: "ПОВСЕДНЕВНАЯ ЖИЗНЬ"
+  },
+  ar: {
+    vision: "الرؤية", lifestyle: "أسلوب الحياة", homes: "المساكن", location: "الموقع", contact: "تواصل معنا",
+    tag: "مكان تشعر فيه أنك في بيتك", title: "مساحة للتنفس.\nومكان تنتمي إليه.",
+    intro: "مجتمع سكني مدروس يجمع بين المساحات الخضراء والهندسة المعمارية وتفاصيل الحياة اليومية.",
+    explore: "اكتشفوا فيستا غاردن", scroll: "اكتشف المزيد", chapter: "حياة بإيقاع أكثر هدوءاً",
+    chapterText: "عودوا إلى منزل تحيط به الطبيعة. مساحات مفتوحة وتفاصيل مدروسة وأجواء من الترابط تمنحكم مكاناً للاسترخاء والاستمتاع بكل يوم.",
+    life: "مساحة أكبر للحياة", nature: "أقرب إلى الطبيعة", natureText: "مساحات خضراء تدعوكم للتوقف واستعادة النشاط وتحقيق التوازن.",
+    design: "تصميم بعناية", designText: "رؤية مدروسة للهندسة المعمارية والمساحات المشتركة لراحة اليوم والغد.",
+    community: "روح الانتماء", communityText: "مساحات تجمع الناس مع الحفاظ على الخصوصية والهدوء وإيقاعكم الخاص.",
+    homesTitle: "اعثروا على مكانكم", homesText: "استكشفوا الخيارات وتحدثوا مع فريقنا للعثور على المنزل المناسب لكم.",
+    enquire: "استفسروا عن المساكن", locationTitle: "موقع يربطكم بكل شيء",
+    locationText: "توازن بين أجواء سكنية هادئة وسهولة الوصول إلى الأماكن التي تحتاجون إليها.",
+    locationNote: "تواصلوا مع فريقنا للحصول على تفاصيل موقع المشروع.",
+    contactTitle: "لنبدأ الحديث", contactText: "أخبرونا قليلاً عما تبحثون عنه. يسعد فريقنا بمساعدتكم في الخطوة التالية.",
+    name: "الاسم", phone: "رقم الهاتف", email: "البريد الإلكتروني", message: "كيف يمكننا مساعدتكم؟",
+    send: "إرسال الطلب", privacy: "بإرسال الطلب، توافقون على أن يتواصل معكم فريقنا بشأن استفساركم.",
+    address: "فيستا غاردن · جورجيا", rights: "جميع الحقوق محفوظة.", back: "العودة للأعلى",
+    sent: "سيتم فتح تطبيق البريد الإلكتروني مع طلبكم. إذا لم يحدث ذلك، راسلونا على info@vistagarden.ge.",
+    mail: "راسلونا", locationLabel: "الموقع", homesLabel: "خطوتكم القادمة", lifeLabel: "الحياة اليومية"
+  }
 };
 
-const services=[
- ["01","Construction & delivery","Coordinated project delivery from early planning through construction and handover.","https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85"],
- ["02","Residential development","Thoughtful residential environments designed around function, comfort and lasting value.","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"],
- ["03","Commercial spaces","Practical, high-performing spaces for businesses, workplaces and everyday operations.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"],
- ["04","Renovation & fit-out","Careful upgrades, interior fit-outs and transformations of existing spaces.","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"]
-];
-const projects=[
- ["Residential","Homes & communities","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"],
- ["Commercial","Workplaces & destinations","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"],
- ["Interiors","Spaces made for living","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"]
-];
-const steps=[["01","Discover","Understand the brief, priorities, site conditions and desired outcomes."],["02","Plan","Define scope, responsibilities, programme and delivery approach."],["03","Deliver","Coordinate people, quality, progress and communication on site."],["04","Handover","Complete checks, documentation and a clear handover process."]];
-export default function Home(){
- const [lang,setLang]=useState<Lang>("en"); const [menu,setMenu]=useState(false); const [sent,setSent]=useState(false);
- const t=content[lang],rtl=lang==="ar";
- useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
- const submit=(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();const d=new FormData(e.currentTarget);const to=process.env.NEXT_PUBLIC_SALES_EMAIL;if(!to){setSent(true);return;}const body=encodeURIComponent("Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\nPhone: "+d.get("phone")+"\nProject: "+d.get("message"));window.location.href="mailto:"+to+"?subject="+encodeURIComponent("Website project enquiry")+"&body="+body;setSent(true);};
- const nav=[["#about",t.about],["#services",t.services],["#projects",t.projects],["#approach",t.approach]];
- return <main className={rtl?"site rtl":"site"}>
-  <section className="hero" id="top"><div className="hero-bg"/><header className="header wrap"><a href="#top" className="brand"><span className="brand-mark">V</span><span><b>VISTA GARDEN</b><small>CONSTRUCTION & DEVELOPMENT</small></span></a><nav className={menu?"nav open":"nav"}>{nav.map(([href,label])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}</nav><div className="header-actions"><select aria-label="Select language" value={lang} onChange={e=>setLang(e.target.value as Lang)}>{(["en","ka","ru","ar"] as Lang[]).map(x=><option key={x} value={x}>{x.toUpperCase()}</option>)}</select><a className="header-cta" href="#contact">{t.contact}<span>↗</span></a><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">☰</button></div></header>
-   <div className="hero-content wrap"><p className="kicker"><i/>{t.eyebrow}</p><h1>{t.hero}</h1><p className="hero-intro">{t.intro}</p><div className="hero-buttons"><a className="btn primary" href="#projects">{t.explore}<span>↗</span></a><a className="text-link light" href="#contact">{t.talk}<span>↗</span></a></div></div><div className="hero-bottom wrap"><span>VISTA GARDEN / GEORGIA</span><a href="#about">↓ &nbsp; {t.scroll}</a><span>DESIGN · BUILD · DELIVER</span></div>
-  </section>
-  <section className="intro-section section-pad" id="about"><div className="wrap intro-grid"><div><p className="eyebrow">{t.aboutTag}</p><h2>{t.aboutTitle}</h2></div><div className="intro-copy"><p>{t.aboutText}</p><a className="text-link" href="#approach">{t.approach} <span>↗</span></a></div></div><div className="wrap intro-image"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=90" alt="Construction site with building structure and crane"/><div className="image-caption"><span>BUILT WITH INTENTION</span><span>VISTA GARDEN</span></div></div></section>
-  <section className="services-section section-pad" id="services"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">{t.servicesTag}</p><h2>{t.servicesTitle}</h2></div><p>{t.servicesIntro}</p></div><div className="service-grid">{services.map(([n,title,desc,img])=><article className="service-card" key={n}><div className="service-image"><img src={img} alt={title}/><span>{n}</span></div><div className="service-info"><h3>{title}</h3><p>{desc}</p><a href="#contact" aria-label={"Enquire about "+title}>↗</a></div></article>)}</div></div></section>
-  <section className="projects-section section-pad" id="projects"><div className="wrap"><div className="section-heading light-heading"><div><p className="eyebrow">{t.projectsTag}</p><h2>{t.projectsTitle}</h2></div><p>{t.projectsIntro}</p></div><div className="project-grid">{projects.map(([category,title,img],i)=><article className={"project-card project-"+i} key={category}><img src={img} alt={category+" construction project example"}/><div className="project-overlay"><span>{category}</span><h3>{title}</h3></div><span className="project-arrow">↗</span></article>)}</div><p className="note">Illustrative imagery — replace with approved company project photography before launch.</p></div></section>
-  <section className="approach-section section-pad" id="approach"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">{t.approachTag}</p><h2>{t.approachTitle}</h2></div><p>{t.approachIntro}</p></div><div className="steps-grid">{steps.map(([n,title,desc])=><article className="step" key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div></div></section>
-  <section className="commitment"><div className="commitment-photo"/><div className="commitment-copy"><p className="eyebrow">{t.qualityTag}</p><h2>{t.qualityTitle}</h2><p>{t.qualityText}</p><a className="text-link light" href="#contact">{t.talk}<span>↗</span></a></div></section>
-  <section className="contact-section section-pad" id="contact"><div className="wrap contact-grid"><div><p className="eyebrow">{t.contactTag}</p><h2>{t.contactTitle}</h2><p className="contact-intro">{t.contactText}</p><div className="contact-meta"><span>VISTA GARDEN</span><span>{t.location}</span></div></div><form onSubmit={submit}><label>{t.name}<input name="name" required placeholder=" "/></label><label>{t.email}<input name="email" type="email" required placeholder=" "/></label><label>{t.phone}<input name="phone" type="tel" placeholder=" "/></label><label>{t.message}<textarea name="message" rows={3} required/></label><button className="btn primary" type="submit">{t.send}<span>↗</span></button><p className="form-note">{sent?t.sent:t.privacy}</p></form></div></section>
-  <footer className="footer"><div className="wrap footer-top"><a href="#top" className="brand"><span className="brand-mark">V</span><span><b>VISTA GARDEN</b><small>CONSTRUCTION & DEVELOPMENT</small></span></a><p>{t.footer}</p><a className="back-top" href="#top">BACK TO TOP ↑</a></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} VISTA GARDEN. ALL RIGHTS RESERVED.</span><span>{t.location}</span></div></footer>
- </main>
+const images = {
+  hero: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90",
+  nature: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85",
+  design: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+  community: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85",
+  home: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90"
+};
+
+export default function Home() {
+  const [lang, setLang] = useState<Lang>("en");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const t = content[lang];
+  const rtl = lang === "ar";
+  const nav = [
+    ["#vision", t.vision], ["#lifestyle", t.lifestyle], ["#residences", t.homes], ["#location", t.location]
+  ];
+  function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent("Vista Garden website enquiry");
+    const body = encodeURIComponent(
+      `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nEmail: ${data.get("email")}\nMessage: ${data.get("message")}`
+    );
+    window.location.href = `mailto:info@vistagarden.ge?subject=${subject}&body=${body}`;
+    setSent(true);
+  }
+
+  return (
+    <main lang={lang} dir={rtl ? "rtl" : "ltr"}>
+      <section className="hero" id="top" style={{ backgroundImage: `linear-gradient(90deg,rgba(10,25,18,.72),rgba(10,25,18,.13)),linear-gradient(0deg,rgba(10,25,18,.42),transparent 52%),url("${images.hero}")` }}>
+        <header className="site-header container">
+          <a className="brand" href="#top" aria-label="Vista Garden home">
+            <span className="brand-mark">V</span><span>VISTA GARDEN</span>
+          </a>
+          <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+            {nav.map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+            <a className="mobile-contact" href="#contact" onClick={() => setMenuOpen(false)}>{t.contact}</a>
+          </nav>
+          <div className="header-actions">
+            <label className="language-picker">
+              <span className="sr-only">Choose language</span>
+              <select value={lang} onChange={e => setLang(e.target.value as Lang)} aria-label="Choose language">
+                <option value="en">EN</option><option value="ka">KA</option><option value="ru">RU</option><option value="ar">AR</option>
+              </select>
+            </label>
+            <a className="header-cta" href="#contact">{t.contact}<span>↗</span></a>
+            <button className="menu-toggle" type="button" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation" aria-expanded={menuOpen}>
+              <span></span><span></span>
+            </button>
+          </div>
+        </header>
+        <div className="hero-inner container">
+          <p className="eyebrow light">{t.tag}</p>
+          <h1>{t.title}</h1>
+          <p className="hero-intro">{t.intro}</p>
+          <a className="button button-light" href="#vision">{t.explore}<span>↗</span></a>
+          <div className="hero-scroll"><span></span>{t.scroll}</div>
+        </div>
+        <div className="hero-index">01 <i></i> 04</div>
+      </section>
+
+      <section className="intro-section section-pad" id="vision">
+        <div className="container intro-grid">
+          <div className="intro-copy">
+            <p className="eyebrow">01 / VISTA GARDEN</p>
+            <h2>{t.chapter}</h2>
+            <p className="body-copy">{t.chapterText}</p>
+            <a className="text-link" href="#lifestyle">{t.explore}<span>↗</span></a>
+          </div>
+          <div className="intro-image image-frame">
+            <img src={images.home} alt="Warm, light-filled contemporary residential interior" />
+            <span className="image-caption">A PLACE TO FEEL AT HOME</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="lifestyle-section section-pad" id="lifestyle">
+        <div className="container">
+          <div className="section-heading">
+            <div><p className="eyebrow">02 / {t.lifeLabel}</p><h2>{t.life}</h2></div>
+            <p>{t.intro}</p>
+          </div>
+          <div className="lifestyle-grid">
+            <article className="lifestyle-card">
+              <div className="card-image"><img src={images.nature} alt="Green woodland and natural surroundings" /></div>
+              <div className="card-copy"><span>01</span><div><h3>{t.nature}</h3><p>{t.natureText}</p></div></div>
+            </article>
+            <article className="lifestyle-card">
+              <div className="card-image"><img src={images.design} alt="Thoughtfully designed contemporary living space" /></div>
+              <div className="card-copy"><span>02</span><div><h3>{t.design}</h3><p>{t.designText}</p></div></div>
+            </article>
+            <article className="lifestyle-card">
+              <div className="card-image"><img src={images.community} alt="Family spending time together outdoors" /></div>
+              <div className="card-copy"><span>03</span><div><h3>{t.community}</h3><p>{t.communityText}</p></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="residences-section section-pad" id="residences">
+        <div className="container residences-grid">
+          <div className="residences-image image-frame"><img src={images.hero} alt="Contemporary residential architecture and landscaped surroundings" /></div>
+          <div className="residences-copy">
+            <p className="eyebrow">03 / {t.homesLabel}</p>
+            <h2>{t.homesTitle}</h2>
+            <p className="body-copy">{t.homesText}</p>
+            <a className="button button-dark" href="#contact">{t.enquire}<span>↗</span></a>
+            <p className="small-note">VISTA GARDEN · GEORGIA</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="location-section section-pad" id="location">
+        <div className="container location-grid">
+          <div><p className="eyebrow light">04 / {t.locationLabel}</p><h2>{t.locationTitle}</h2><p>{t.locationText}</p><a className="text-link light-link" href="#contact">{t.contact}<span>↗</span></a></div>
+          <div className="location-panel">
+            <span className="location-symbol">⌖</span>
+            <span className="location-name">VISTA GARDEN</span>
+            <p>{t.address}</p>
+            <small>{t.locationNote}</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-section section-pad" id="contact">
+        <div className="container contact-grid">
+          <div className="contact-copy">
+            <p className="eyebrow">05 / CONTACT</p><h2>{t.contactTitle}</h2><p className="body-copy">{t.contactText}</p>
+            <a className="email-link" href="mailto:info@vistagarden.ge">info@vistagarden.ge <span>↗</span></a>
+            <p className="contact-address">{t.address}</p>
+          </div>
+          <form className="contact-form" onSubmit={submitEnquiry}>
+            <label>{t.name}<input name="name" autoComplete="name" required /></label>
+            <label>{t.phone}<input name="phone" type="tel" autoComplete="tel" required /></label>
+            <label>{t.email}<input name="email" type="email" autoComplete="email" /></label>
+            <label>{t.message}<textarea name="message" rows={3} /></label>
+            <button className="button button-dark submit-button" type="submit">{t.send}<span>↗</span></button>
+            <p className="form-note" aria-live="polite">{sent ? t.sent : t.privacy}</p>
+          </form>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <a className="brand footer-brand" href="#top"><span className="brand-mark">V</span><span>VISTA GARDEN</span></a>
+          <span className="footer-address">{t.address}</span>
+          <span className="copyright">© {new Date().getFullYear()} Vista Garden. {t.rights}</span>
+          <a className="back-top" href="#top">{t.back} ↑</a>
+        </div>
+      </footer>
+    </main>
+  );
 }

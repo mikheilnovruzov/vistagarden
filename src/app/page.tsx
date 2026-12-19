@@ -69,7 +69,7 @@ export default function Home() {
     <section className="section" id="residences">
       <div className="container" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:65,alignItems:"center"}}>
         <div style={{height:510,background:'url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85") center/cover'}}/>
-        <div><p className="eyebrow">03 / YOUR HOME</p><h2 className="section-title" style={{margin:"20px 0"}}>{t.residences}</h2><p style={{fontSize:16,lineHeight:1.9,color:"var(--muted)"}}>{t.residencesText}</p><a href="#contact" className="btn" style={{marginTop:22}}>{t.plans} ↗</a></div>
+        <div><p className="eyebrow">03 / YOUR HOME</p><h2 className="section-title" style={{margin:"20px 0"}}>{t.residences}</h2><p style={{fontSize:16,lineHeight:1.9,color:"var(--muted)"}}>{t.residencesText}</p><a href="/selector" className="btn" style={{marginTop:22}}>{t.plans} ↗</a></div>
       </div>
     </section>
     <section id="location" style={{background:"#243f31",color:"white",padding:"88px 0"}}>

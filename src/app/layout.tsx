@@ -2,15 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vista Garden | A place to feel at home",
-  description: "Discover Vista Garden — a thoughtful residential setting where greenery, architecture and everyday life come together.",
+  title: "Vista Garden | A greener way to live",
+  description: "Discover Vista Garden — a considered residential community designed around nature, comfort and connection.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://vistagarden.ge"),
-  openGraph: {
-    title: "Vista Garden | A place to feel at home",
-    description: "Room to breathe. Space to belong. Discover Vista Garden in Georgia.",
-    type: "website",
-  },
-  robots: { index: true, follow: true },
+  openGraph: { title: "Vista Garden", description: "A greener way to live.", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

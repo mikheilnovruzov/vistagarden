@@ -9,7 +9,7 @@ const selectorDir = path.join(ROOT, "public", "demo", "selector");
 async function fetchBytes(url, attempt = 1) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(45_000) });
-    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+    if (!response.ok) throw new Error("HTTP " + response.status + " for " + url);
     return Buffer.from(await response.arrayBuffer());
   } catch (error) {
     if (attempt >= 3) throw error;
@@ -21,7 +21,7 @@ async function fetchBytes(url, attempt = 1) {
 async function save(relativePath, bytes, root = selectorDir) {
   const destination = path.resolve(root, relativePath);
   const base = path.resolve(root) + path.sep;
-  if (!destination.startsWith(base)) throw new Error(`Unsafe asset path: ${relativePath}`);
+  if (!destination.startsWith(base)) throw new Error("Unsafe asset path: " + relativePath);
   await mkdir(path.dirname(destination), { recursive: true });
   await writeFile(destination, bytes);
 }
@@ -32,14 +32,14 @@ const js = await fetchBytes(new URL(ROUTE + "selector.js", ORIGIN));
 const data = await fetchBytes(new URL(ROUTE + "data-masterplan.js", ORIGIN));
 const dataText = data.toString("utf8");
 
-const dataMatch = dataText.match(/window\\.VG_DATA\\s*=\\s*(\\{[\\s\\S]*\\})\\s*;?\\s*$/);
+const dataMatch = dataText.match(/window\.VG_DATA\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
 if (!dataMatch) throw new Error("Could not parse the Vista Garden masterplan data file.");
 const projectData = JSON.parse(dataMatch[1]);
 const planFiles = [...new Set(Object.values(projectData.plans ?? {}).map((plan) => plan.src).filter(Boolean))];
 
-const day = sourceHtml.match(/day:\\s*'([^']+)'/)?.[1];
-const night = sourceHtml.match(/night:\\s*'([^']+)'/)?.[1];
-const widthsText = sourceHtml.match(/widths:\\s*\\[([^\\]]+)\\]/)?.[1];
+const day = sourceHtml.match(/day:\s*'([^']+)'/)?.[1];
+const night = sourceHtml.match(/night:\s*'([^']+)'/)?.[1];
+const widthsText = sourceHtml.match(/widths:\s*\[([^\]]+)\]/)?.[1];
 const widths = widthsText ? widthsText.split(",").map((value) => Number(value.trim())).filter(Number.isFinite) : [1280, 1920, 2560];
 if (!day || !night) throw new Error("The source page does not define both day and night masterplan images.");
 
@@ -51,7 +51,7 @@ await save("data-masterplan.js", data);
 const assets = [];
 for (const stem of [day, night]) {
   for (const width of widths) {
-    for (const extension of ["avif", "webp"]) assets.push(`${stem}-${width}.${extension}`);
+    for (const extension of ["avif", "webp"]) assets.push(stem + "-" + width + "." + extension);
   }
 }
 assets.push(...planFiles);
@@ -67,4 +67,8 @@ const geistFont = await fetchBytes(new URL("/assets/fonts/Geist-Variable.woff2",
 await save("css/fonts.css", fontCss, path.join(ROOT, "public"));
 await save("assets/fonts/Geist-Variable.woff2", geistFont, path.join(ROOT, "public"));
 
-console.log(`Vista Garden selector synced: ${projectData.buildings.length} clickable masterplan blocks, ${projectData.units.length} homes, ${planFiles.length} floor-plan images, day/night masterplan assets.`);
+console.log(
+  "Vista Garden selector synced: " + projectData.buildings.length +
+  " clickable masterplan blocks, " + projectData.units.length +
+  " homes, " + planFiles.length + " floor-plan images, day/night masterplan assets."
+);

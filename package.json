@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prebuild": "node scripts/sync-vista-selector.mjs",
+    "predev": "node scripts/sync-vista-selector.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",

@@ -1,27 +1,48 @@
-# Vista Garden Website
+# Vista Garden
 
-A multilingual marketing website for Vista Garden, built with Next.js App Router, React, TypeScript and Tailwind CSS v4.
+Vista Garden's bilingual residential website and interactive masterplan.
 
-## Features
-- English, Georgian, Russian and Arabic language selector
-- Right-to-left layout direction for Arabic
-- Responsive sections for vision, lifestyle, residences, location and contact
-- Metadata and Open Graph defaults
-- Enquiry form prepared for a confirmed sales inbox
+## Current experience
+
+- Vista Garden landing page using the original day/night masterplan artwork.
+- Interactive masterplan at `/en/masterplan` and `/ar/masterplan`.
+- Building selection, home selection, floor-plan previews and original selector map/list interactions.
+- Bilingual English and Arabic website shell.
+- Property discovery platform adapted from [New-Real-Estate](https://github.com/Eslamraafat1/New-Real-Estate): listings, development pages, favorites, comparison, saved searches, contact forms and admin UI.
+- Typed API layer with demo and remote-backend modes.
 
 ## Run locally
+
+Requirements: Node.js 20.9+.
+
 ```bash
-npm install
-cp .env.example .env.local
+npm ci
 npm run dev
 ```
 
-## Environment variables
-- `NEXT_PUBLIC_SITE_URL`: canonical website URL.
-- `NEXT_PUBLIC_SALES_EMAIL`: official sales inbox used by the enquiry form. Set this only after confirming the correct address.
+The original selector assets are synchronized from the Vista Garden WIP source automatically before development and production builds. To refresh them manually:
 
-## Content verification
-Project address, property inventory, availability, floor plans, prices, payment plans, amenities and official contact details have not been fabricated. Add verified project information before publishing those details as factual claims.
+```bash
+npm run sync:selector
+```
 
-## Deploy
-Import this repository into Vercel and use the default Next.js build settings. Add the environment variables above in Project Settings.
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+## Configuration
+
+See `.env.example`. Set `NEXT_PUBLIC_SITE_URL` to the final public domain. The API layer supports `DATA_SOURCE=remote`, `BACKEND_API_URL`, `BACKEND_API_KEY`, and `INQUIRY_WEBHOOK_URL` for a real backend.
+
+## Data and production readiness
+
+The interactive selector contains the original Vista Garden masterplan geometry and floor-plan assets. The imported property-platform catalog is still illustrative sample data. Do not publish sample prices, availability, addresses, agent identities, or development facts as real Vista Garden information. Replace them with approved project data before enabling sales use. Form submissions are simulated unless a real backend or webhook is configured. Authentication and admin authorization also require production integration.
+
+No accurate 3D apartment model was found in the available Vista Garden selector assets. Accurate 3D apartment walkthroughs require approved architectural model files (for example GLB/GLTF, FBX, or equivalent) and camera/material specifications.
+
+## Upstream attribution
+
+The property-platform architecture and UI are adapted from [Eslamraafat1/New-Real-Estate](https://github.com/Eslamraafat1/New-Real-Estate). Its MIT license and original copyright notice are retained in `LICENSE`.

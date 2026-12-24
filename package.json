@@ -1,26 +1,65 @@
 {
   "name": "vista-garden",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "description": "Vista Garden residential website with interactive masterplan and property discovery platform.",
+  "author": "Vista Garden (adapted from New-Real-Estate by Eslam Raafat)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikheilnovruzov/vistagarden.git"
+  },
+  "homepage": "https://vistagarden.ge",
+  "bugs": {
+    "url": "https://github.com/mikheilnovruzov/vistagarden/issues"
+  },
+  "keywords": [
+    "nextjs",
+    "react",
+    "threejs",
+    "react-three-fiber",
+    "gsap",
+    "framer-motion",
+    "tailwindcss",
+    "typescript",
+    "arabic",
+    "rtl",
+    "portfolio"
+  ],
   "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "sync:selector": "node scripts/sync-vista-selector.mjs",
+    "predev": "node scripts/sync-vista-selector.mjs && node scripts/patch-vista-selector.mjs",
+    "prebuild": "node scripts/sync-vista-selector.mjs && node scripts/patch-vista-selector.mjs"
   },
   "dependencies": {
-    "next": "^15.5.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@vercel/blob": "^3.0.1",
+    "framer-motion": "^14.7.1",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.64.0",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "^0.186.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "eslint": "^9.0.0",
-    "eslint-config-next": "^15.5.0",
-    "tailwindcss": "^4.1.0",
-    "typescript": "^5.8.0"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

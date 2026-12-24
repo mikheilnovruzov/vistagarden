@@ -8,15 +8,16 @@ import { useAsync } from "@/lib/hooks";
 import { PageHeader } from "@/components/ui/SectionHead";
 import { Tabs } from "./Tabs";
 import { AdminProperties } from "./AdminProperties";
+import { AdminArchitectureAssets } from "./AdminArchitectureAssets";
 import {
   AdminAgents, AdminCategories, AdminDevelopments, AdminFeatured, AdminImages, AdminLocations, AdminRequests,
 } from "./AdminSections";
 
-type Section = "properties" | "categories" | "locations" | "agents" | "developments" | "images" | "featured" | "inquiries" | "viewings";
-const ORDER: Section[] = ["properties", "categories", "locations", "agents", "developments", "images", "featured", "inquiries", "viewings"];
+type Section = "properties" | "categories" | "locations" | "agents" | "developments" | "images" | "featured" | "inquiries" | "viewings" | "architecture";
+const ORDER: Section[] = ["properties", "categories", "locations", "agents", "developments", "images", "featured", "inquiries", "viewings", "architecture"];
 
 export function AdminView() {
-  const { t } = useApp();
+  const { t, lang } = useApp();
   const c = t.admin.console;
   const [section, setSection] = useState<Section>("properties");
   const [reload, setReload] = useState(0);
@@ -36,7 +37,7 @@ export function AdminView() {
 
   const knownSrcs = useMemo(() => new Set((data?.props ?? []).flatMap((p) => p.images.map((i) => i.src))), [data]);
 
-  const tabs = ORDER.map((k) => ({ key: k, label: c.sections[k] }));
+  const tabs = ORDER.map((k) => ({ key: k, label: k === "architecture" ? (lang === "ar" ? "ملفات المخططات" : "Architecture files") : c.sections[k] }));
 
   let body;
   if (loading) body = <p role="status" className="annot">{c.loading}</p>;
@@ -60,6 +61,7 @@ export function AdminView() {
         {section === "featured" && <AdminFeatured rows={P} onChange={setProps} />}
         {section === "inquiries" && <AdminRequests kind="inquiries" />}
         {section === "viewings" && <AdminRequests kind="viewings" />}
+        {section === "architecture" && <AdminArchitectureAssets />}
       </>
     );
   }

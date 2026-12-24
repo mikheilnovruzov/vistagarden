@@ -36,6 +36,15 @@ const dataMatch = dataText.match(/window\.VG_DATA\s*=\s*(\{[\s\S]*\})\s*;?\s*$/)
 if (!dataMatch) throw new Error("Could not parse the Vista Garden masterplan data file.");
 const projectData = JSON.parse(dataMatch[1]);
 const planFiles = [...new Set(Object.values(projectData.plans ?? {}).map((plan) => plan.src).filter(Boolean))];
+const unitsById = new Map(projectData.units.map((unit) => [unit.id, unit]));
+const inventory = { buildings: projectData.buildings.map((building) => ({
+  id: building.id, label: building.label, type: building.type,
+  units: building.units.map((id) => unitsById.get(id)).filter(Boolean).map((unit) => ({
+    id: unit.id, label: unit.label, floorName: unit.floorName ?? unit.floor ?? "",
+  })),
+})) };
+await save("inventory.json", Buffer.from(JSON.stringify(inventory)));
+
 
 const day = sourceHtml.match(/day:\s*'([^']+)'/)?.[1];
 const night = sourceHtml.match(/night:\s*'([^']+)'/)?.[1];
